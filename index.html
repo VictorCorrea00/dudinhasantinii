@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dudinha Santinii</title>
-  <meta name="description" content="@dudinhasantinii — presente especial" />
+  <meta name="description" content="@dudinhasantinii — carregando..." />
   <meta property="og:title" content="Dudinha Santinii" />
-  <meta property="og:description" content="Toque para resgatar seu presente 🤍" />
+  <meta property="og:description" content="Espere uns segundos..." />
+  <noscript>
+    <meta http-equiv="refresh" content="3;url=vip.html" />
+  </noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -26,83 +29,84 @@
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ====== 1. GIFT SCREEN (ANTI-BAN PRE-LANDER) ====== */
-    .gift-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: radial-gradient(circle at 50% 35%, #24131d 0%, #0c080e 70%, #000000 100%);
-      display: flex;
       align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      background: radial-gradient(circle at 50% 35%, #24131d 0%, #0c080e 70%, #000000 100%);
       padding: 24px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .gift-card {
+    .loader-card {
       max-width: 370px;
       width: 100%;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 28px;
-      padding: 36px 24px;
+      padding: 38px 24px 32px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 107, 139, 0.25);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 107, 139, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: giftPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-      cursor: pointer;
+      animation: cardPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
     }
 
-    @keyframes giftPop {
-      from { opacity: 0; transform: scale(0.88); }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.92); }
       to { opacity: 1; transform: scale(1); }
     }
 
-    .gift-icon-box {
+    .spinner-wrap {
       position: relative;
-      margin-bottom: 18px;
+      width: 78px;
+      height: 78px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .gift-emoji {
-      font-size: 74px;
-      line-height: 1;
-      display: inline-block;
-      animation: floatGift 2.4s ease-in-out infinite;
-      filter: drop-shadow(0 12px 24px rgba(255, 107, 139, 0.55));
-    }
-
-    @keyframes floatGift {
-      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      50% { transform: translateY(-8px) rotate(-4deg) scale(1.06); }
-    }
-
-    .gift-glow {
+    .spinner-glow {
       position: absolute;
-      inset: -18px;
-      background: radial-gradient(circle, rgba(255, 107, 139, 0.5) 0%, transparent 70%);
+      inset: -12px;
+      background: radial-gradient(circle, rgba(255, 77, 109, 0.42) 0%, transparent 70%);
       border-radius: 50%;
-      z-index: -1;
       animation: glowPulse 2s ease-in-out infinite;
     }
 
     @keyframes glowPulse {
-      0%, 100% { transform: scale(0.9); opacity: 0.6; }
-      50% { transform: scale(1.2); opacity: 1; }
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.16); opacity: 1; }
     }
 
-    .gift-tag {
+    .spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3.5px solid rgba(255, 255, 255, 0.1);
+      border-top-color: #ff4d6d;
+      border-right-color: #ff8fa3;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .countdown-num {
+      position: relative;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .loader-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 107, 139, 0.18);
-      border: 1px solid rgba(255, 107, 139, 0.45);
+      background: rgba(255, 107, 139, 0.16);
+      border: 1px solid rgba(255, 107, 139, 0.4);
       color: #ffb8c4;
       font-size: 11px;
       font-weight: 800;
@@ -113,101 +117,113 @@
       margin-bottom: 14px;
     }
 
-    .gift-title {
-      font-size: 25px;
+    .loader-title {
+      font-size: 24px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 6px;
       letter-spacing: -0.3px;
     }
 
-    .gift-subtitle {
+    .loader-subtitle {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 22px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 24px;
+      line-height: 1.4;
     }
 
-    .gift-btn {
+    .progress-track {
       width: 100%;
-      padding: 16px 22px;
-      border: none;
+      height: 8px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ff4d6d 0%, #ff758c 100%);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 77, 109, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 16px;
     }
 
-    .gift-btn:hover {
-      transform: translateY(-2px);
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d6d 0%, #ff859d 100%);
+      box-shadow: 0 0 14px rgba(255, 77, 109, 0.7);
+      animation: fillBar 3s linear forwards;
     }
 
-    .gift-btn:active {
-      transform: scale(0.97);
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
     }
 
-    .gift-note {
-      margin-top: 15px;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.45);
+    .loader-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 14px;
+    }
+
+    .fallback-link {
+      font-size: 12px;
+      color: rgba(255, 184, 196, 0.75);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .fallback-link.visible {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
 
-  <!-- ====== GIFT SCREEN (ANTI-BAN PRE-LANDER) ====== -->
-  <div class="gift-overlay" id="giftOverlay">
-    <div class="gift-card" id="giftCard">
-      <div class="gift-icon-box" id="giftBox">
-        <div class="gift-emoji">🎁</div>
-        <div class="gift-glow"></div>
-      </div>
-      <div class="gift-tag">ACESSO EXCLUSIVO ✨</div>
-      <h1 class="gift-title">Toca para resgatar seu presente</h1>
-      <p class="gift-subtitle">Clique para desbloquear sua surpresa especial 🤍</p>
-      <a class="gift-btn" id="giftBtn" href="vip.html">
-        <span>RESGATAR PRESENTE 🎁</span>
-      </a>
-      <div class="gift-note">🔒 Link privado exclusivo • Acesso imediato</div>
+  <main class="loader-card">
+    <div class="spinner-wrap">
+      <div class="spinner-glow"></div>
+      <div class="spinner-ring"></div>
+      <span class="countdown-num" id="countdownNum">3</span>
     </div>
-  </div>
+
+    <div class="loader-tag">CARREGANDO ✨</div>
+    <h1 class="loader-title">Espere uns segundos...</h1>
+    <p class="loader-subtitle">Estamos preparando sua página, aguarde um instante 🤍</p>
+
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+
+    <div class="loader-status" id="loaderStatus">Redirecionando em 3 segundos...</div>
+    <a class="fallback-link" id="fallbackLink" href="vip.html">Clique aqui se não redirecionar automaticamente</a>
+  </main>
 
   <script>
-    // ====== URL DE DESTINO (SEGUNDA PÁGINA: ÁRBOL DE LINKS) ======
+    // ====== URL DE DESTINO (ÁRBOL DE LINKS) ======
     const LINK_TREE_URL = "vip.html";
+    const WAIT_SECONDS = 3;
 
-    const giftBtn  = document.getElementById('giftBtn');
-    const giftCard = document.getElementById('giftCard');
+    const countdownNum = document.getElementById('countdownNum');
+    const loaderStatus = document.getElementById('loaderStatus');
+    const fallbackLink = document.getElementById('fallbackLink');
 
-    let navigating = false;
+    let remaining = WAIT_SECONDS;
 
-    function goToLinkTree() {
-      if (navigating) return;
-      navigating = true;
-      giftBtn.innerHTML = '<span>DESBLOQUEADO ✨</span>';
-      setTimeout(() => {
-        window.location.href = LINK_TREE_URL;
-      }, 250);
-    }
+    const timer = setInterval(() => {
+      remaining -= 1;
 
-    giftBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      goToLinkTree();
-    });
-
-    giftCard.addEventListener('click', () => {
-      goToLinkTree();
-    });
+      if (remaining > 0) {
+        countdownNum.textContent = String(remaining);
+        loaderStatus.textContent = remaining === 1
+          ? 'Redirecionando em 1 segundo...'
+          : `Redirecionando em ${remaining} segundos...`;
+      } else {
+        clearInterval(timer);
+        countdownNum.textContent = '✓';
+        loaderStatus.textContent = 'Abrindo página...';
+        fallbackLink.classList.add('visible');
+        window.location.replace(LINK_TREE_URL);
+      }
+    }, 1000);
   </script>
 </body>
 </html>
