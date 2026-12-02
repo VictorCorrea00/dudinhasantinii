@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dudinha Santinii</title>
-  <meta name="description" content="@dudinhasantinii — carregando..." />
+  <meta name="description" content="Bienvenido — preparando tu acceso" />
   <meta property="og:title" content="Dudinha Santinii" />
-  <meta property="og:description" content="Espere uns segundos..." />
-  <noscript>
-    <meta http-equiv="refresh" content="3;url=vip.html" />
-  </noscript>
+  <meta property="og:description" content="Estamos preparando todo para vos... ❤️" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -87,6 +84,13 @@
       border-top-color: #ff4d6d;
       border-right-color: #ff8fa3;
       animation: spin 0.9s linear infinite;
+      transition: border-color 0.3s ease;
+    }
+
+    .spinner-ring.done {
+      animation: none;
+      border-color: #ff4d6d;
+      box-shadow: 0 0 18px rgba(255, 77, 109, 0.45);
     }
 
     @keyframes spin {
@@ -118,11 +122,12 @@
     }
 
     .loader-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: -0.3px;
+      line-height: 1.25;
     }
 
     .loader-subtitle {
@@ -138,7 +143,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .progress-fill {
@@ -158,53 +163,110 @@
     .loader-status {
       font-size: 12.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 14px;
+      color: rgba(255, 255, 255, 0.52);
     }
 
-    .fallback-link {
-      font-size: 12px;
-      color: rgba(255, 184, 196, 0.75);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      opacity: 0;
-      transition: opacity 0.4s ease;
+    .continue-btn {
+      display: none;
+      width: 100%;
+      padding: 16px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff4d6d 0%, #ff758c 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 77, 109, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-top: 6px;
+      animation: btnFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .fallback-link.visible {
-      opacity: 1;
+    .continue-btn.visible {
+      display: flex;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 77, 109, 0.6);
+    }
+
+    .continue-btn:active {
+      transform: scale(0.97);
+    }
+
+    .continue-btn:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    @keyframes btnFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .safe-note {
+      margin-top: 15px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main class="loader-card">
+  <main class="loader-card" aria-live="polite">
     <div class="spinner-wrap">
       <div class="spinner-glow"></div>
-      <div class="spinner-ring"></div>
+      <div class="spinner-ring" id="spinnerRing"></div>
       <span class="countdown-num" id="countdownNum">3</span>
     </div>
 
-    <div class="loader-tag">CARREGANDO ✨</div>
-    <h1 class="loader-title">Espere uns segundos...</h1>
-    <p class="loader-subtitle">Estamos preparando sua página, aguarde um instante 🤍</p>
+    <div class="loader-tag" id="loaderTag">CARGANDO ✨</div>
+    <h1 class="loader-title" id="loaderTitle">Estamos preparando todo para vos... ❤️</h1>
+    <p class="loader-subtitle" id="loaderSubtitle">Aguardá un instante mientras preparamos tu acceso.</p>
 
-    <div class="progress-track">
+    <div class="progress-track" id="progressTrack">
       <div class="progress-fill"></div>
     </div>
 
-    <div class="loader-status" id="loaderStatus">Redirecionando em 3 segundos...</div>
-    <a class="fallback-link" id="fallbackLink" href="vip.html">Clique aqui se não redirecionar automaticamente</a>
+    <div class="loader-status" id="loaderStatus">Cargando... 3s</div>
+
+    <a class="continue-btn" id="continueBtn" href="#">
+      <span>TOCAR PARA CONTINUAR</span>
+    </a>
+
+    <div class="safe-note" id="safeNote">🔒 Acceso directo y seguro</div>
   </main>
 
   <script>
-    // ====== URL DE DESTINO (ÁRBOL DE LINKS) ======
-    const LINK_TREE_URL = "vip.html";
+    // =========================================================================
+    // CONFIGURACIÓN: PEGÁ ACÁ LA URL PÚBLICA DE TU SEGUNDA PÁGINA (LINK TREE)
+    // =========================================================================
+    const SECOND_PAGE_URL = "https://PEGAR-TU-LINK-AQUI.vercel.app";
     const WAIT_SECONDS = 3;
 
-    const countdownNum = document.getElementById('countdownNum');
-    const loaderStatus = document.getElementById('loaderStatus');
-    const fallbackLink = document.getElementById('fallbackLink');
+    const spinnerRing    = document.getElementById('spinnerRing');
+    const countdownNum   = document.getElementById('countdownNum');
+    const loaderTag      = document.getElementById('loaderTag');
+    const loaderTitle    = document.getElementById('loaderTitle');
+    const loaderSubtitle = document.getElementById('loaderSubtitle');
+    const progressTrack  = document.getElementById('progressTrack');
+    const loaderStatus   = document.getElementById('loaderStatus');
+    const continueBtn    = document.getElementById('continueBtn');
 
     let remaining = WAIT_SECONDS;
 
@@ -213,17 +275,29 @@
 
       if (remaining > 0) {
         countdownNum.textContent = String(remaining);
-        loaderStatus.textContent = remaining === 1
-          ? 'Redirecionando em 1 segundo...'
-          : `Redirecionando em ${remaining} segundos...`;
+        loaderStatus.textContent = `Cargando... ${remaining}s`;
       } else {
         clearInterval(timer);
+
+        // Estado listo después de 3 segundos
+        spinnerRing.classList.add('done');
         countdownNum.textContent = '✓';
-        loaderStatus.textContent = 'Abrindo página...';
-        fallbackLink.classList.add('visible');
-        window.location.replace(LINK_TREE_URL);
+        loaderTag.textContent = 'LISTO ✨';
+        loaderTitle.textContent = '¡Todo está listo para vos!';
+        loaderSubtitle.textContent = 'Presioná el botón de abajo para entrar.';
+        progressTrack.style.display = 'none';
+        loaderStatus.style.display = 'none';
+
+        continueBtn.href = SECOND_PAGE_URL;
+        continueBtn.classList.add('visible');
       }
     }, 1000);
+
+    continueBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      continueBtn.innerHTML = '<span>ABRIENDO... ✨</span>';
+      window.location.href = SECOND_PAGE_URL;
+    });
   </script>
 </body>
 </html>
