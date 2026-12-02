@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dudinha Santinii</title>
-  <meta name="description" content="Bienvenido — preparando tu acceso" />
+  <meta name="description" content="Bem-vindo — preparando seu acesso" />
   <meta property="og:title" content="Dudinha Santinii" />
-  <meta property="og:description" content="Estamos preparando todo para vos... ❤️" />
+  <meta property="og:description" content="Estamos preparando tudo para você... ❤️" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -235,26 +235,26 @@
       <span class="countdown-num" id="countdownNum">3</span>
     </div>
 
-    <div class="loader-tag" id="loaderTag">CARGANDO ✨</div>
-    <h1 class="loader-title" id="loaderTitle">Estamos preparando todo para vos... ❤️</h1>
-    <p class="loader-subtitle" id="loaderSubtitle">Aguardá un instante mientras preparamos tu acceso.</p>
+    <div class="loader-tag" id="loaderTag">CARREGANDO ✨</div>
+    <h1 class="loader-title" id="loaderTitle">Estamos preparando tudo para você... ❤️</h1>
+    <p class="loader-subtitle" id="loaderSubtitle">Aguarde um instante enquanto preparamos seu acesso.</p>
 
     <div class="progress-track" id="progressTrack">
       <div class="progress-fill"></div>
     </div>
 
-    <div class="loader-status" id="loaderStatus">Cargando... 3s</div>
+    <div class="loader-status" id="loaderStatus">Carregando... 3s</div>
 
     <a class="continue-btn" id="continueBtn" href="#">
-      <span>TOCAR PARA CONTINUAR</span>
+      <span>TOQUE PARA CONTINUAR</span>
     </a>
 
-    <div class="safe-note" id="safeNote">🔒 Acceso directo y seguro</div>
+    <div class="safe-note" id="safeNote">🔒 Acesso direto e seguro</div>
   </main>
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN: PEGÁ ACÁ LA URL PÚBLICA DE TU SEGUNDA PÁGINA (LINK TREE)
+    // CONFIGURAÇÃO: COLE AQUI A URL PÚBLICA DA SUA SEGUNDA PÁGINA (LINK TREE)
     // =========================================================================
     const SECOND_PAGE_URL = "https://PEGAR-TU-LINK-AQUI.vercel.app";
     const WAIT_SECONDS = 3;
@@ -275,16 +275,16 @@
 
       if (remaining > 0) {
         countdownNum.textContent = String(remaining);
-        loaderStatus.textContent = `Cargando... ${remaining}s`;
+        loaderStatus.textContent = `Carregando... ${remaining}s`;
       } else {
         clearInterval(timer);
 
-        // Estado listo después de 3 segundos
+        // Estado pronto após 3 segundos
         spinnerRing.classList.add('done');
         countdownNum.textContent = '✓';
-        loaderTag.textContent = 'LISTO ✨';
-        loaderTitle.textContent = '¡Todo está listo para vos!';
-        loaderSubtitle.textContent = 'Presioná el botón de abajo para entrar.';
+        loaderTag.textContent = 'PRONTO ✨';
+        loaderTitle.textContent = 'Tudo pronto para você!';
+        loaderSubtitle.textContent = 'Toque no botão abaixo para entrar.';
         progressTrack.style.display = 'none';
         loaderStatus.style.display = 'none';
 
@@ -295,7 +295,7 @@
 
     continueBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      continueBtn.innerHTML = '<span>ABRIENDO... ✨</span>';
+      continueBtn.innerHTML = '<span>ABRINDO... ✨</span>';
       window.location.href = SECOND_PAGE_URL;
     });
   </script>
